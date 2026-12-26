@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7dce7">
+<title>Для Дианы ❤️</title>
+<style>
+:root{--ink:#542b3d;--deep:#71344f;--pink:#a63f68;--line:#e6b8ca}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:22px 14px;display:grid;place-items:center;background:radial-gradient(circle at 15% 10%,#fff 0 2px,transparent 3px),radial-gradient(circle at 85% 22%,#fff8 0 3px,transparent 4px),linear-gradient(145deg,#fff1f5,#f3d0df 65%,#edc3d5);font-family:Georgia,serif;color:var(--ink)}
+.card{width:min(100%,470px);min-height:610px;position:relative;overflow:hidden;padding:28px 22px 24px;border:1px solid #fff9;border-radius:28px;background:linear-gradient(145deg,#fff8fa,#fbeaf0);box-shadow:0 22px 65px #84405c2b}
+.card:before,.card:after{content:"";position:absolute;border-radius:50%;background:#fff8;filter:blur(1px);pointer-events:none}
+.card:before{width:120px;height:120px;top:-50px;right:-40px}.card:after{width:85px;height:85px;bottom:80px;left:-50px}
+.screen{position:relative;z-index:1;text-align:center;animation:enter .55s ease both}
+.hidden{display:none!important}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:2.6px;color:#914b69;text-transform:uppercase}
+h1{font-size:clamp(29px,8vw,38px);line-height:1.16;color:#632d49;margin:18px 0}
+h2{font-size:25px;line-height:1.2;color:#71344f;margin:10px 0}
+p{font-size:17px;line-height:1.58;color:#593347;margin:13px 0}
+.art{font-size:75px;line-height:1.3;margin:17px 0}
+.rule{width:65px;height:1px;background:#d9a0b7;margin:19px auto}
+button{font-family:Arial,sans-serif;width:100%;padding:15px 13px;margin-top:10px;border-radius:15px;font-size:15px;font-weight:600;cursor:pointer;transition:transform .18s,filter .18s}
+button:active{transform:scale(.98)}
+button:focus-visible{outline:3px solid #71344f;outline-offset:3px}
+.primary{background:linear-gradient(110deg,#a9436c,#853452);color:#fff;border:2px solid #853452;box-shadow:0 7px 17px #9d426333}
+.secondary{background:#fff;color:#672e4a;border:2px solid #d59ab5}
+.quiet{background:transparent;color:#71344f;border:0}
+.idea{background:#fff;border:1px solid #e8bfd0;border-radius:21px;padding:18px 14px;margin:17px 0;box-shadow:0 8px 20px #84405c12}
+.idea-icon{font-size:58px}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0}
+.tag{background:#f3d9e5;color:#672e4a;border-radius:20px;padding:6px 10px;font:12px Arial,sans-serif}
+.dots{display:flex;justify-content:center;gap:6px;margin:16px}
+.dot{width:8px;height:8px;border-radius:10px;background:#d9afc1}.dot.active{width:23px;background:#8f3459}
+.hint{font:12px Arial,sans-serif;color:#79445d;margin-top:16px}
+@keyframes enter{from{opacity:0;transform:translateX(26px) scale(.99)}to{opacity:1;transform:translateX(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.screen{animation:none}button{transition:none}}
+</style>
+</head>
+<body>
+<main class="card" aria-live="polite">
+<section class="screen" id="start">
+ <div class="eyebrow">маленькое послание для тебя</div>
+ <div class="art">💌</div>
+ <h1>Диана, украдёшь у меня один вечер?</h1>
+ <div class="rule"></div>
+ <p>Есть одна идея… провести время вдвоём, посмеяться, немного подурачиться и создать ещё одно приятное воспоминание. ❤️</p>
+ <p>Никаких скучных сценариев. Только ты, я и маленькое приключение.</p>
+ <h2>Ну что, согласна?</h2>
+ <button class="primary" id="yes">Да, с удовольствием ❤️</button>
+ <button class="secondary" id="curious">А что задумал? 👀</button>
+ <button class="quiet" id="later">Мне нужно подумать 😊</button>
+ <div class="hint">Для тебя — с улыбкой и теплом ✨</div>
+</section>
+<section class="screen hidden" id="deck">
+ <div class="eyebrow">а теперь самое интересное</div>
+ <h1>Какое приключение выберем?</h1>
+ <p>У меня есть несколько идей. Но предупреждаю: скучно не будет 😌</p>
+ <div class="dots" id="dots"></div>
+ <div class="idea">
+  <div class="idea-icon" id="ideaIcon">⛸️</div>
+  <h2 id="ideaTitle"></h2>
+  <div class="tags" id="ideaTags"></div>
+  <p id="ideaDesc"></p>
+ </div>
+ <button class="primary" id="next">Следующая идея ✨</button>
+ <button class="secondary" id="pick">Вот это хочу! ❤️</button>
+ <button class="quiet" id="back">← Вернуться к началу</button>
+ <div class="hint">Можно листать сколько захочешь 😉</div>
+</section>
+<section class="screen hidden" id="final">
+ <div class="eyebrow">кажется, у нас есть план</div>
+ <div class="art">🥹❤️</div>
+ <h1>Тогда договорились?</h1>
+ <p id="finalText">Осталось выбрать день и решить детали вместе.</p>
+ <div class="rule"></div>
+ <p>Если ты этого хочешь — чудо обязательно произойдёт. ✨</p>
+ <button class="primary" id="restart">Посмотреть идеи ещё раз 💗</button>
+</section>
+<section class="screen hidden" id="maybe">
+ <div class="art">🌷</div>
+ <h1>Не торопись, Диана</h1>
+ <p>Мне просто захотелось тебя порадовать. Если захочешь — приключение никуда не убежит. ❤️</p>
+ <button class="secondary" id="again">Я всё-таки посмотрю идеи 👀</button>
+</section>
+<section class="screen hidden" id="secret">
+ <div class="art">😉✨</div>
+ <h1>А вот это уже секрет…</h1>
+ <p>Но кое-что я точно могу придумать. Если ты этого хочешь — чудо обязательно произойдёт. ❤️</p>
+ <button class="primary" id="toIdeas">Ну что, покажешь идеи?</button>
+ <button class="quiet" id="secretBack">Назад</button>
+</section>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const screens=['start','deck','final','maybe','secret'];
+function show(id){screens.forEach(s=>$(s).classList.toggle('hidden',s!==id));const active=$(id);active.style.animation='none';void active.offsetWidth;active.style.animation='';window.scrollTo({top:0,behavior:'smooth'});}
+const ideas=[
+ {icon:'⛸️',title:'Лёд, огни и горячий шоколад',tags:['Немного азарта','Зимняя романтика'],desc:'Пойти на каток, немного посоревноваться, кто лучше держится на коньках, а потом согреться горячим шоколадом.'},
+ {icon:'🌃',title:'Москва после заката',tags:['Красивые огни','Долгие разговоры'],desc:'Прогуляться по нарядной Москве, найти красивые места, сделать забавные фотографии и задержаться до позднего вечера.'},
+ {icon:'🕹️',title:'Игровой вечер без правил',tags:['Аркады и VR','Кто азартнее?'],desc:'Попробовать VR, устроить соревнование на игровых автоматах и выяснить, кто из нас азартнее.'},
+ {icon:'🎨',title:'Немного творческого безумия',tags:['Мастер-класс','На память'],desc:'Вместе расписать кружки или слепить что-нибудь на творческом мастер-классе. Даже если получится странно — зато будет наше.'},
+ {icon:'🎡',title:'Маленькое приключение',tags:['Необычное место','Спонтанность'],desc:'Выбрать необычное пространство с развлечениями, испытаниями или интерактивными комнатами. Главное — чтобы было весело и неожиданно.'}
+];
+let index=0;
+function render(){
+ const a=ideas[index];$('ideaIcon').textContent=a.icon;$('ideaTitle').textContent=a.title;$('ideaDesc').textContent=a.desc;
+ $('ideaTags').replaceChildren(...a.tags.map(t=>{const el=document.createElement('span');el.className='tag';el.textContent=t;return el;}));
+ $('dots').replaceChildren(...ideas.map((_,n)=>{const el=document.createElement('span');el.className='dot'+(n===index?' active':'');return el;}));
+ $('next').textContent=index===ideas.length-1?'Ещё раз сначала ↻':'Следующая идея ✨';
+}
+function deck(){show('deck');render();}
+$('yes').onclick=deck;$('curious').onclick=()=>show('secret');$('later').onclick=()=>show('maybe');
+$('toIdeas').onclick=deck;$('secretBack').onclick=()=>show('start');$('again').onclick=deck;$('back').onclick=()=>show('start');
+$('next').onclick=()=>{index=(index+1)%ideas.length;render();};
+$('pick').onclick=()=>{$('finalText').textContent='Кажется, '+ideas[index].title.toLowerCase()+' — отличный план. Осталось выбрать день и решить детали вместе. ❤️';show('final');};
+$('restart').onclick=deck;render();
+})();
+</script>
+</body>
+</html>
